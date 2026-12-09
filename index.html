@@ -1,0 +1,505 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Luyện Dịch Hán Ngữ 4</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:search" content="Trang luyện dịch Trung - Việt trung cấp theo Giáo trình Hán ngữ 4 (bài 15-25), 60% theo sách và 40% ngoài sách. Làm đề trộn hoặc học từng bài, dịch bài khóa phụ, tra nghĩa từ, xem đáp án.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap">
+<style>
+/* Một cột như tờ đề thi; ô điền chữ 田 làm dấu số câu */
+:root{--bg:#f3f6fa;--card:#fff;--ink:#172438;--muted:#56657c;--line:#cdd8e6;--blue:#1f5fa8;--red:#c2321f;--ok:#1d7a4c;
+--vi:"Be Vietnam Pro",system-ui,sans-serif;--zh:"Noto Serif SC","Songti SC",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1724;--card:#18222f;--ink:#e6edf7;--muted:#9fafc6;--line:#2d3b4f;--blue:#7fb2ee;--red:#ff8573;--ok:#6fcf9c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1724;--card:#18222f;--ink:#e6edf7;--muted:#9fafc6;--line:#2d3b4f;--blue:#7fb2ee;--red:#ff8573;--ok:#6fcf9c;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 var(--vi)}
+main{max-width:720px;margin:auto;padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:26px;line-height:1.25;margin:0;color:var(--blue)}
+h1 span{display:block;font:500 15px var(--zh);color:var(--red)}
+h2{font-size:18px;margin:24px 0 8px}
+p{margin:8px 0}.muted{color:var(--muted);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:500 14px var(--vi);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer;max-width:100%}
+button.on,button.main{background:var(--blue);border-color:var(--blue);color:var(--card)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:16px;display:grid;gap:10px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--red);color:var(--red);font-weight:700;
+background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.src{margin:0;font-size:16px}.zh{font:500 19px/1.8 var(--zh)}
+textarea{width:100%;min-height:72px;resize:vertical;font:16px/1.6 var(--vi),var(--zh);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+.ans{border-top:1px dashed var(--line);padding-top:10px}.ans b{color:var(--ok);font-size:13px}.ans p{margin:2px 0}
+button.word{font:inherit;color:inherit;background:none;border:0;border-bottom:2px dotted var(--blue);border-radius:0;padding:0}
+.gloss{font:14px/1.7 var(--vi),var(--zh);border:1px solid var(--blue);border-radius:6px;padding:8px 12px}
+.mark.ok{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.mark.no{background:var(--red);border-color:var(--red);color:var(--card)}
+ul{padding-left:20px;margin:6px 0}
+</style>
+<main>
+<h1>Luyện Dịch Hán Ngữ 4<span>汉语教程 · 第二册下 · 第15–25课</span></h1>
+<p class="muted">Dịch trung cấp 1. Mỗi đề gồm 60% theo bài trong sách và 40% ngoài sách. Câu hỏi soạn theo chủ đề và ngữ pháp từng bài, không chép nguyên văn bài khóa. Chạm vào từ tiếng Trung gạch chân để tra nghĩa.</p>
+<div class="row" id="tabs"><button data-m="mix">Đề trộn</button><button data-m="les">Học từng bài</button><button data-m="sub">Bài khóa phụ</button><button data-m="rev">Cần ôn lại</button></div>
+<div id="ctl"></div>
+<div class="row" style="margin-top:12px"><span class="muted" id="score" aria-live="polite"></span></div>
+<div id="list"></div>
+</main>
+<script>
+// [chiều, đề, đáp án, đoạn?]  v = Việt→Trung, z = Trung→Việt
+const L = [
+{n:25,t:"吉利的数字",vi:"Những con số may mắn",g:["反问句 (câu hỏi phản vấn): 不是…吗？ / 怎么…呢？","连…也/都…: ngay cả… cũng…","Phủ định hai lần: 没有…不…, 不能不…, 非…不可"],
+b:[["v","Chẳng phải bạn cũng thích số 6 sao?","你不是也喜欢“六”这个数字吗？"],
+["v","Anh ấy đến số điện thoại của mình cũng không nhớ.","他连自己的手机号码都记不住。"],
+["z","参加这样的宴会，我不能不喝一点儿酒。","Dự bữa tiệc thế này, tôi không thể không uống một chút rượu."],
+["z","主人还没请客人吃，你怎么能先动筷子呢？","Chủ nhà còn chưa mời khách ăn, sao bạn có thể động đũa trước được?"],
+["v","Bạn bè kết hôn, tôi nhất định phải đi.","朋友结婚，我非去不可。"],
+["z","很多人喜欢“八”，因为它的声音跟“发财”的“发”差不多。有人买房子时，连楼层也要选带“八”的。","Nhiều người thích số 8 vì âm đọc của nó gần giống chữ “phát” trong “phát tài”. Có người khi mua nhà, ngay cả số tầng cũng phải chọn số có 8.",1]],
+o:[["v","Bây giờ không ai là không dùng điện thoại di động.","现在没有人不用手机。"],
+["z","运气固然重要，但是成功主要靠自己的努力。","May mắn tuy quan trọng, nhưng thành công chủ yếu dựa vào nỗ lực của bản thân."],
+["v","Công việc bận đến mấy cũng không thể không chú ý đến sức khỏe.","工作再忙也不能不注意身体。"],
+["v","Tết là ngày lễ quan trọng nhất của người Việt Nam. Dù ở xa đến đâu, mọi người cũng muốn về nhà đoàn tụ với gia đình.","春节是越南人最重要的节日。不管离家多远，大家都想回家跟家人团聚。",1]]},
+{n:24,t:"有困难找警察",vi:"Có khó khăn thì tìm cảnh sát",g:["Câu ghép không dùng từ nối: 天晚了，快回家吧。","Lặp số lượng từ: 一个一个, 一件件","状态补语 (2): V/Adj + 得 + cụm từ chỉ trạng thái"],
+b:[["v","Trời tối rồi, chúng ta mau về nhà thôi.","天黑了，我们快回家吧。"],
+["z","看样子，这位老人迷路了。","Xem ra cụ già này bị lạc đường rồi."],
+["v","Cô ấy cảm động đến mức không nói nên lời.","她感动得说不出话来。"],
+["v","Anh ấy kể lại từng chuyện một cho cảnh sát nghe.","他把事情一件一件地告诉了警察。"],
+["z","那位阿姨照顾这个孩子，就像照顾自己的孩子一样。","Cô ấy chăm sóc đứa trẻ này giống như chăm sóc con của mình vậy."],
+["z","中国人把松、竹、梅叫作“岁寒三友”。天气越冷，它们越能表现出坚强的性格。","Người Trung Quốc gọi tùng, trúc, mai là “ba người bạn trong giá rét”. Trời càng lạnh, chúng càng thể hiện được tính cách kiên cường.",1]],
+o:[["v","Người đi xem triển lãm đông đến mức không chen vào được.","看展览的人多得挤不进去。"],
+["z","志愿者们挨家挨户地给老人送药。","Các tình nguyện viên đi đến từng nhà đưa thuốc cho người già."],
+["v","Có việc gì cần giúp, bạn cứ gọi điện cho tôi.","有什么事需要帮忙，你就给我打电话。"],
+["z","上个星期我在路上丢了钱包，急得不知道怎么办。没想到一个小学生捡到后交给了警察。","Tuần trước tôi làm rơi ví trên đường, lo đến mức không biết làm sao. Không ngờ một em học sinh tiểu học nhặt được đã giao cho cảnh sát.",1]]},
+{n:23,t:"寒假你打算去哪儿旅行",vi:"Kỳ nghỉ đông bạn định đi du lịch ở đâu",g:["Đại từ nghi vấn dùng linh hoạt: 什么都…, 哪儿…哪儿…","一边…一边…: vừa… vừa…","先…再(又)…然后…最后…"],
+b:[["v","Ăn gì cũng được, tôi không kén ăn.","吃什么都可以，我不挑食。"],
+["z","你是哪儿冷去哪儿啊！","Bạn đúng là chỗ nào lạnh thì đi chỗ đó nhỉ!"],
+["v","Chúng tôi vừa uống trà vừa trò chuyện.","我们一边喝茶一边聊天儿。"],
+["z","“上有天堂，下有苏杭”，所以谁都想去那儿看看。","“Trên có thiên đường, dưới có Tô Hàng”, vì thế ai cũng muốn đến đó xem."],
+["v","Bạn muốn đi lúc nào thì chúng ta đi lúc đó.","你想什么时候去，我们就什么时候去。"],
+["v","Kỳ nghỉ đông tôi định đi Bắc Kinh trước, sau đó đi Tây An, cuối cùng đến Quế Lâm. Nghe nói phong cảnh Quế Lâm đẹp nhất thiên hạ.","寒假我打算先去北京，然后去西安，最后到桂林。听说桂林山水甲天下。",1]],
+o:[["v","Đừng vừa lái xe vừa xem điện thoại.","不要一边开车一边看手机。"],
+["z","现在越来越多的人喜欢在网上订机票和酒店。","Ngày nay ngày càng nhiều người thích đặt vé máy bay và khách sạn trên mạng."],
+["v","Hội An thu hút rất nhiều khách du lịch nước ngoài.","会安吸引了很多外国游客。"],
+["z","旅行不但可以让人放松，而且可以增长知识。每到一个地方，我都喜欢先尝尝当地的小吃。","Du lịch không những giúp con người thư giãn mà còn mở mang kiến thức. Mỗi khi đến một nơi, tôi đều thích nếm thử món ăn vặt địa phương trước.",1]]},
+{n:22,t:"我想起来了",vi:"Tôi nhớ ra rồi",g:["Nghĩa mở rộng của bổ ngữ xu hướng: 想起来, 学下去, 看出来","只有…才…: chỉ có… mới…","V + 不起: không đủ khả năng (về tiền bạc)"],
+b:[["v","Tôi nhớ ra tên của anh ấy rồi.","我想起他的名字来了。"],
+["v","Tuy rất khó, nhưng chúng tôi vẫn muốn học tiếp.","虽然很难，但是我们还想学下去。"],
+["z","这么贵的房子，我们可租不起。","Nhà đắt thế này, chúng tôi không thuê nổi đâu."],
+["v","Chỉ có luyện tập nhiều mới nói tiếng Trung lưu loát được.","只有多练习，才能把汉语说得流利。"],
+["z","我听出来了，你是南方人。","Tôi nghe ra rồi, bạn là người miền Nam."],
+["z","我们公司是搞中外文化交流的。只有了解对方的文化，合作才能顺利地进行下去。","Công ty chúng tôi làm về giao lưu văn hóa Trung Quốc và nước ngoài. Chỉ có hiểu văn hóa của đối phương thì việc hợp tác mới tiếp tục thuận lợi được.",1]],
+o:[["v","Chỉ có bảo vệ môi trường, chúng ta mới có cuộc sống khỏe mạnh.","只有保护环境，我们才能有健康的生活。"],
+["z","遇到困难的时候，一定要坚持下去。","Khi gặp khó khăn, nhất định phải kiên trì đến cùng."],
+["v","Nhìn không ra là cô ấy đã bốn mươi tuổi.","看不出来她已经四十岁了。"],
+["v","Tôi vừa đi làm vừa học văn bằng 2. Mặc dù rất vất vả, nhưng tôi quyết định học tiếp.","我一边工作一边读第二学位。虽然很辛苦，但是我决定学下去。",1]]},
+{n:21,t:"山这么高，你爬得上去吗",vi:"Núi cao thế này, bạn có leo lên được không",g:["可能补语 (2): V + 得/不 + bổ ngữ xu hướng","Phân biệt bổ ngữ khả năng (说得好吗/说不好) với trạng thái (说得很好)","只要…就…: chỉ cần… là…"],
+b:[["v","Núi cao thế này, bạn leo lên được không?","山这么高，你爬得上去吗？"],
+["v","Tôi lo mình diễn không tốt.","我担心自己演不好。"],
+["z","只要认真准备，你就一定演得好。","Chỉ cần chuẩn bị nghiêm túc là bạn nhất định diễn tốt được."],
+["z","世上无难事，只怕有心人。","Trên đời không có việc gì khó, chỉ sợ người có quyết tâm."],
+["v","Cửa nhỏ quá, cái bàn này không khiêng vào được.","门太小了，这张桌子搬不进去。"],
+["z","这个节目他演得很好。我刚学了一个星期，恐怕演不了那么好，可是只要多练，就赶得上他。","Tiết mục này anh ấy diễn rất hay. Tôi mới học một tuần, e là không diễn hay được như vậy, nhưng chỉ cần luyện nhiều là đuổi kịp anh ấy.",1]],
+o:[["v","Chỉ cần có mạng, chúng ta có thể học ở bất cứ đâu.","只要有网络，我们在哪儿都可以学习。"],
+["z","工资太低，他的生活过不下去了。","Lương thấp quá, anh ấy không sống nổi nữa."],
+["v","Chữ nhỏ quá, tôi nhìn không rõ.","字太小了，我看不清楚。"],
+["z","很多年轻人喜欢熬夜，结果早上起不来，上课时也打不起精神。","Nhiều bạn trẻ thích thức khuya, kết quả là sáng không dậy nổi, lúc lên lớp cũng không tỉnh táo được.",1]]},
+{n:20,t:"我看得懂，但是听不懂",vi:"Tôi xem hiểu nhưng nghe không hiểu",g:["可能补语 (1): V + 得/不 + bổ ngữ kết quả","V + 得了/不了 (liǎo): có thể xảy ra, hoàn thành hay không","V + 得下/不下: có chứa được hay không"],
+b:[["v","Tôi xem hiểu nhưng nghe không hiểu.","我看得懂，但是听不懂。"],
+["v","Cô ấy có việc, không đi được.","她有事，去不了。"],
+["z","这个房间坐得下二十个人吗？","Phòng này có ngồi được hai mươi người không?"],
+["v","Nhiều bài tập quá, tối nay làm không xong.","作业太多了，今天晚上做不完。"],
+["z","你说得太快了，我记不住。","Bạn nói nhanh quá, tôi không nhớ được."],
+["z","京剧很有意思，可是我听不懂演员唱的是什么。幸亏旁边有字幕，我差不多看得懂。","Kinh kịch rất thú vị, nhưng tôi nghe không hiểu diễn viên hát gì. May mà bên cạnh có phụ đề, tôi xem cũng hiểu gần hết.",1]],
+o:[["v","Nhiều món thế này, chúng ta ăn không hết đâu.","这么多菜，我们吃不了。"],
+["z","没有大家的帮助，这个工作我完成不了。","Không có mọi người giúp đỡ, tôi không hoàn thành được công việc này."],
+["v","Chiếc va li này không để vừa nhiều quần áo như vậy.","这个箱子放不下这么多衣服。"],
+["v","Học ngoại ngữ không thể vội. Lúc đầu nghe không hiểu là chuyện bình thường.","学外语不能着急。刚开始听不懂是很正常的事。",1]]},
+{n:19,t:"我的腿被自行车撞伤了",vi:"Chân tôi bị xe đạp va bị thương",g:["被字句: O + 被/让/叫 + người làm + V + thành phần khác","又: lại (đã xảy ra), hoặc nhấn mạnh","还好: may mà · 才 + số: chỉ"],
+b:[["v","Chân tôi bị xe đạp đâm bị thương rồi.","我的腿被自行车撞伤了。"],
+["v","Ví tiền bị kẻ trộm lấy mất rồi.","钱包让小偷偷走了。"],
+["z","还好，没伤着骨头。","May quá, không bị thương vào xương."],
+["z","钱不多，才几十块钱。","Tiền không nhiều, chỉ vài chục tệ thôi."],
+["v","Hôm nay anh ấy lại bị thầy giáo phê bình.","他今天又被老师批评了。"],
+["z","昨天我的自行车又叫人借走了，我只好走着去学校。你说可气不可气？","Hôm qua xe đạp của tôi lại bị người ta mượn đi, tôi đành phải đi bộ đến trường. Bạn bảo có tức không chứ?",1]],
+o:[["v","Máy tính của tôi bị em trai làm hỏng rồi.","我的电脑被弟弟弄坏了。"],
+["z","很多大树被台风刮倒了。","Nhiều cây to bị bão quật đổ."],
+["v","Anh ấy được công ty cử sang Trung Quốc làm việc.","他被公司派到中国工作。"],
+["z","网上购物很方便，但是有时候也会被假广告骗了，所以买东西以前要看清楚。","Mua sắm trên mạng rất tiện, nhưng đôi khi cũng bị quảng cáo giả lừa, vì thế trước khi mua phải xem cho kỹ.",1]]},
+{n:18,t:"请把护照和机票给我",vi:"Đưa cho tôi hộ chiếu và vé máy bay",g:["把字句 (2): S + 把 + O + V + 给/到/在… + …","把 + O + V + bổ ngữ kết quả: 把灯打开","Phủ định, năng nguyện đứng trước 把"],
+b:[["v","Xin đưa cho tôi hộ chiếu và vé máy bay.","请把护照和机票给我。"],
+["v","Bạn bật đèn lên đi.","你把灯打开。"],
+["z","别把手机忘在出租车上。","Đừng bỏ quên điện thoại trên taxi."],
+["v","Tôi muốn đổi số tiền này thành nhân dân tệ.","我想把这些钱换成人民币。"],
+["z","请你把行李放到上边去。","Mời bạn để hành lý lên phía trên."],
+["z","上飞机以前，要先把行李办好托运，然后把护照和登机牌拿好。","Trước khi lên máy bay, phải làm thủ tục ký gửi hành lý trước, sau đó cầm sẵn hộ chiếu và thẻ lên máy bay.",1]],
+o:[["v","Xin gửi tài liệu này cho giám đốc.","请把这份材料交给经理。"],
+["z","请把手机关上，会议马上就要开始了。","Xin tắt điện thoại, cuộc họp sắp bắt đầu rồi."],
+["v","Hãy dịch đoạn văn này sang tiếng Việt.","请把这段话翻译成越南语。"],
+["v","Để bảo vệ môi trường, chúng ta không nên vứt rác xuống sông. Mọi người nên phân loại rác.","为了保护环境，我们不应该把垃圾扔到河里。大家应该把垃圾分类。",1]]},
+{n:17,t:"把“福”字倒着贴在门上",vi:"Dán ngược chữ “Phúc” lên cửa",g:["把字句 (1): S + 把 + O + V + 在/到/成 + …","V1 + 着 + V2: cách thức của hành động (倒着贴)","可不是嘛: đúng thế còn gì"],
+b:[["v","Chúng tôi trang trí phòng học thành hội trường.","我们把教室布置成了会场。"],
+["v","Dán câu đối ở hai bên cổng.","把对联儿贴在大门两边。"],
+["z","把“福”字倒着贴在门上，表示“福到了”。","Dán ngược chữ “Phúc” lên cửa nghĩa là “phúc đến rồi”."],
+["z","——过春节真热闹！——可不是嘛。","- Đón Tết náo nhiệt thật! - Đúng thế còn gì."],
+["v","Anh ấy treo bức tranh lên tường.","他把画儿挂在墙上了。"],
+["z","过春节的时候，差不多家家都贴“福”字。大家把房间打扫得干干净净，准备迎接新的一年。","Vào dịp Tết, hầu như nhà nào cũng dán chữ “Phúc”. Mọi người dọn dẹp nhà cửa sạch sẽ, chuẩn bị đón năm mới.",1]],
+o:[["v","Tôi đã đặt lịch họp vào sáng thứ Hai.","我把会议安排在星期一上午了。"],
+["z","别躺着看书，对眼睛不好。","Đừng nằm đọc sách, không tốt cho mắt."],
+["v","Chúng ta nên biến sở thích thành động lực học tập.","我们应该把兴趣变成学习的动力。"],
+["z","科技的发展把世界变成了一个“地球村”，人们坐在家里就能跟外国朋友聊天儿。","Sự phát triển của khoa học công nghệ đã biến thế giới thành một “ngôi làng toàn cầu”, con người ngồi ở nhà cũng trò chuyện được với bạn bè nước ngoài.",1]]},
+{n:16,t:"前边开过来一辆空车",vi:"Phía trước có một chiếc xe trống đang đi tới",g:["存现句: nơi chốn + V + 着/了/过来 + số lượng + danh từ","越来越…: ngày càng…","越…越…: càng… càng…"],
+b:[["v","Phía trước có một chiếc xe trống đang đi tới.","前边开过来一辆空车。"],
+["v","Người trẻ ăn mặc ngày càng đẹp.","年轻人打扮得越来越漂亮了。"],
+["z","在家靠父母，出门靠朋友。","Ở nhà nhờ cha mẹ, ra ngoài nhờ bạn bè."],
+["v","Lớp chúng tôi mới đến một bạn học sinh.","我们班来了一个新同学。"],
+["z","汉语我越学越觉得有意思。","Tiếng Trung tôi càng học càng thấy thú vị."],
+["z","四合院儿里住着好几家人。院子中间种着两棵树，树下放着一张桌子，邻居们常坐在那儿聊天儿。","Trong tứ hợp viện có mấy gia đình sinh sống. Giữa sân trồng hai cái cây, dưới gốc cây đặt một cái bàn, hàng xóm thường ngồi đó trò chuyện.",1]],
+o:[["v","Giá nhà ở thành phố ngày càng cao.","城市里的房价越来越高。"],
+["z","村子里搬走了很多年轻人。","Trong làng có nhiều người trẻ đã chuyển đi."],
+["v","Trời càng nóng, người đi bơi càng đông.","天气越热，去游泳的人越多。"],
+["v","Thành phố Hồ Chí Minh phát triển ngày càng nhanh. Hai bên đường mọc lên rất nhiều tòa nhà cao tầng.","胡志明市发展得越来越快。马路两边盖起了很多高楼。",1]]},
+{n:15,t:"会议厅的门开着呢",vi:"Cửa phòng họp vẫn đang mở đấy",g:["V + 着: trạng thái hoặc hành động đang tiếp diễn","Nơi chốn + V + 着 + danh từ","Phủ định: 没 + V + 着"],
+b:[["v","Cửa phòng họp đang mở đấy.","会议厅的门开着呢。"],
+["v","Trên tường dán chữ song hỷ màu đỏ.","墙上贴着红双喜字。"],
+["z","里边正开着会呢，你等一会儿再进去吧。","Bên trong đang họp, bạn đợi một lát rồi hãy vào."],
+["v","Cô ấy đang mặc một chiếc váy màu đỏ.","她穿着一条红裙子。"],
+["z","窗户没开着，房间里很热。","Cửa sổ không mở, trong phòng rất nóng."],
+["z","新娘穿着红色的衣服，在门口站着欢迎客人。屋子里摆着很多鲜花，墙上还挂着他们的结婚照。","Cô dâu mặc áo đỏ, đứng ở cửa đón khách. Trong nhà bày rất nhiều hoa tươi, trên tường còn treo ảnh cưới của họ.",1]],
+o:[["v","Máy tính vẫn đang bật, bạn đừng tắt.","电脑还开着呢，你别关。"],
+["z","图书馆的墙上写着“请安静”。","Trên tường thư viện có viết “Xin giữ yên lặng”."],
+["v","Anh ấy thích nghe nhạc khi chạy bộ.","他喜欢听着音乐跑步。"],
+["z","早上的公园很热闹，有的人打着太极拳，有的人唱着歌，大家都在锻炼身体。","Công viên buổi sáng rất nhộn nhịp, người thì đánh Thái cực quyền, người thì hát, ai cũng đang rèn luyện sức khỏe.",1]]}
+];
+// Giải thích theo đúng thứ tự câu: 6 câu trong sách, rồi 4 câu ngoài sách
+const E={
+25:["不是…吗 là câu phản vấn, ý khẳng định “bạn thích mà”.","连 + tân ngữ + 都 đưa phần được nhấn mạnh lên trước. 记不住: không nhớ được.","不能不 = 必须, hai lần phủ định thành khẳng định.","怎么能…呢 nghĩa là “không thể”. Cuối câu dùng 呢, không dùng 吗.","非…不可: nhất định phải.","跟…差不多: gần giống với. 连…也: ngay cả… cũng.",
+"没有人不… = ai cũng…","固然…但是…: tuy… là đúng, nhưng…. 靠: dựa vào.","再…也…: dù… đến mấy cũng…","不管…都…: bất kể… đều…. 团聚: đoàn tụ."],
+24:["Hai vế nối thẳng, không cần 因为…所以.","看样子: xem ra (phỏng đoán qua những gì thấy được).","V + 得 + cụm từ: mức độ. 说不出话来: không nói nên lời.","一件一件地: lần lượt từng việc, làm trạng ngữ nên thêm 地.","就像…一样: giống như… vậy.","把 A 叫作 B: gọi A là B. 越…越…: càng… càng….",
+"多得 + 挤不进去: bổ ngữ trạng thái kết hợp bổ ngữ khả năng.","挨家挨户: từng nhà một.","有什么事 là “có việc gì (bất kỳ)”; 就 nối hai vế.","急得 + trạng thái. 捡到: nhặt được. 交给: giao cho."],
+23:["什么都: bất cứ thứ gì. 挑食: kén ăn.","哪儿…哪儿…: hai đại từ chỉ cùng một nơi.","一边…一边…: hai hành động cùng lúc.","谁都: ai cũng.","什么时候…就什么时候…: lúc nào… thì lúc đó.","先…然后…最后…: trình tự. 甲天下: đứng đầu thiên hạ.",
+"不要 đặt trước cả cụm 一边…一边….","越来越多的人: ngày càng nhiều người. 订: đặt.","吸引: thu hút. 游客: khách du lịch.","不但…而且…: không những… mà còn…. 每到…都…: mỗi khi… đều…."],
+22:["想起 + tân ngữ + 来: tân ngữ chen giữa 起 và 来.","V + 下去: tiếp tục làm.","租不起: không đủ tiền thuê. 可 để nhấn mạnh.","只有…才…: điều kiện duy nhất.","听出来: nghe mà nhận ra.","搞: làm (một lĩnh vực). 进行下去: tiến hành tiếp.",
+"只有 + điều kiện, 才 đứng sau chủ ngữ vế hai.","坚持下去: kiên trì tiếp.","看不出来: nhìn không nhận ra.","读第二学位: học văn bằng 2. 学下去: học tiếp."],
+21:["爬得上去: leo lên được. Câu hỏi khả năng dùng 吗.","演不好: bổ ngữ khả năng, “không diễn tốt được”.","只要…就…: điều kiện đủ.","Tục ngữ. 有心人: người có chí.","搬不进去: không khiêng vào được.","Phân biệt 演得很好 (đánh giá) và 演不了 (khả năng).",
+"只要…, …都可以: chỉ cần… thì ở đâu cũng được.","过不下去: không sống tiếp nổi.","看不清楚: nhìn không rõ.","起不来: không dậy nổi. 打不起精神: không phấn chấn lên được."],
+20:["看得懂 / 听不懂: V + 得/不 + kết quả.","去不了 (liǎo): không đi được vì hoàn cảnh.","坐得下: đủ chỗ ngồi.","做不完: làm không xong.","记不住: không ghi nhớ được.","幸亏: may mà. 差不多看得懂: hiểu gần hết.",
+"吃不了: ăn không hết.","完成不了: không hoàn thành nổi. Điều kiện đặt ở đầu câu.","放不下: không đủ chỗ chứa.","听不懂 làm chủ ngữ của cả cụm 是很正常的事."],
+19:["被 + tác nhân + V + kết quả (撞伤).","让 dùng như 被 trong khẩu ngữ.","还好: may mà. 没伤着: không phạm đến.","才 + số lượng: ý ít.","又: lại, việc đã xảy ra lần nữa.","叫 dùng như 被. 只好: đành phải.",
+"弄坏: làm hỏng.","被派到: được cử đến. 被 ở đây dịch là “được”.","刮倒: thổi đổ.","被…骗了: bị lừa. 以前 đứng sau cụm động từ."],
+18:["把 + O + 给 + người nhận.","打开 là động từ + kết quả.","别 đứng trước 把. 忘在: quên ở.","把 A 换成 B: đổi A thành B.","放到…去: đặt lên phía nào đó.","办好, 拿好: 好 chỉ việc đã làm xong, sẵn sàng.",
+"交给: giao cho.","关上: tắt. 马上就要…了: sắp… rồi.","翻译成: dịch thành.","不应该 đứng trước 把. 分类: phân loại."],
+17:["布置成: bài trí thành.","贴在 + vị trí.","倒着: ở tư thế ngược. 倒 (dào) đồng âm với 到.","可不是嘛 là đồng ý, không phải phủ định.","挂在墙上: treo lên tường.","家家: nhà nào cũng. 干干净净: tính từ lặp làm bổ ngữ.",
+"安排在: sắp xếp vào.","躺着看: cách thức của hành động đọc.","把 A 变成 B: biến A thành B.","坐在家里就能: chỉ cần ngồi ở nhà là có thể."],
+16:["Câu tồn hiện: nơi chốn + V + xu hướng + số lượng + danh từ.","越来越 + tính từ, cuối câu có 了.","靠: dựa vào. Hai vế đối nhau.","Người mới xuất hiện đặt sau động từ: 来了一个…","越 V 越…: càng làm càng….","住着, 种着, 放着: ba câu tồn hiện.",
+"房价: giá nhà.","搬走了 + người: câu tồn hiện chỉ sự biến mất.","越 A 越 B với hai chủ ngữ khác nhau.","盖起了: xây lên. Danh từ chưa xác định đặt sau động từ."],
+15:["V + 着呢: trạng thái đang duy trì, giọng báo cho người nghe.","墙上贴着: nơi chốn đứng đầu, không thêm 在.","正…着呢: đang diễn ra.","穿着: đang mặc. Lượng từ của váy là 条.","Phủ định của V着 là 没(有) V着.","站着欢迎: đứng mà đón. 摆着, 挂着: câu tồn hiện.",
+"开着: đang bật. 别 + V: đừng.","写着: có viết.","听着音乐跑步: V1着 chỉ cách thức của V2.","有的…有的…: người thì… người thì…."]};
+// Câu nâng cao: [chiều, đề, đáp án, giải thích]; b = 2 câu theo bài, o = 2 câu ngoài sách
+const A={
+25:{b:[["v","Đừng nói là người nước ngoài, ngay cả người Trung Quốc cũng chưa chắc hiểu hết quy tắc trên bàn tiệc.","别说外国人，连中国人也不一定都懂宴会上的规矩。","别说 A，连 B 也…: đừng nói A, ngay cả B cũng…. 不一定: chưa chắc."],["z","谁不希望自己顺顺利利的？难怪带“六”的号码那么受欢迎。","Ai mà chẳng mong mình thuận buồm xuôi gió? Thảo nào số có 6 được ưa chuộng đến vậy.","谁不…？là phản vấn = ai cũng. 难怪: thảo nào. 受欢迎: được ưa chuộng."]],
+o:[["v","Muốn học tốt ngoại ngữ thì không thể không kiên trì luyện tập mỗi ngày.","要想学好外语，就不能不每天坚持练习。","要想…就…: muốn… thì…. 不能不 = bắt buộc."],["z","健康比什么都重要，没有了健康，再多的钱又有什么用呢？","Sức khỏe quan trọng hơn mọi thứ, không có sức khỏe thì nhiều tiền đến mấy cũng có ích gì?","比什么都: hơn tất cả. 又有什么用呢: phản vấn = vô ích."]]},
+24:{b:[["v","Người phụ nữ ấy sốt ruột đến mức hỏi từng người qua đường xem có thấy con mình không.","那位妇女急得一个一个地问路人有没有看见她的孩子。","急得 + hành động chỉ mức độ. 有没有 dùng trong câu hỏi gián tiếp."],["z","天再冷，路再远，他也每天去照顾那位没有亲人的老人。","Trời dù lạnh, đường dù xa, ngày nào anh ấy cũng đến chăm sóc cụ già không người thân ấy.","再…再…也…: dù… dù… vẫn…. Định ngữ 没有亲人的 dịch ra sau danh từ."]],
+o:[["v","Đường tắc quá, tôi lo đến mức cứ xem đồng hồ liên tục.","路上堵车堵得厉害，我急得不停地看表。","堵车堵得厉害: lặp động từ khi động từ có tân ngữ."],["z","社会上热心人越来越多，一件件小事让人心里感到很温暖。","Trong xã hội ngày càng nhiều người tốt bụng, từng việc nhỏ khiến lòng người thấy ấm áp.","一件件: từng việc một. 让 + người + cảm nhận: khiến."]]},
+23:{b:[["v","Mùa đông này ai muốn đi cùng thì tôi đưa người đó đi, đi đâu cũng được.","今年冬天谁想跟我一起去，我就带谁去，去哪儿都行。","谁…谁…: cùng một người. 哪儿都行: đâu cũng được."],["z","我们先坐火车到杭州，游览了西湖，然后又坐船去苏州，一路上有说有笑。","Chúng tôi đi tàu đến Hàng Châu trước, tham quan Tây Hồ, sau đó lại đi thuyền đến Tô Châu, suốt đường nói cười vui vẻ.","又 dùng cho việc đã xảy ra. 有说有笑: vừa nói vừa cười."]],
+o:[["v","Dù bận đến đâu, tôi cũng dành thời gian ăn cơm cùng gia đình.","不管多忙，我都抽时间跟家人一起吃饭。","不管 + 多 + tính từ, …都…. 抽时间: dành thời gian."],["z","什么事都有两面，网络既给我们带来了方便，也带来了一些问题。","Việc gì cũng có hai mặt, mạng Internet vừa đem lại sự tiện lợi, vừa đem đến một số vấn đề.","什么…都…: bất cứ. 既…也…: vừa… vừa…."]]},
+22:{b:[["v","Chỉ khi kiên trì học tiếp, bạn mới có thể thực sự cảm nhận được cái hay của tiếng Trung.","只有坚持学下去，你才能真正体会出汉语的妙处来。","Kết hợp 只有…才, 学下去 và 体会出…来."],["z","看到这张老照片，我不由得想起了在北京留学时的那些日子。","Nhìn tấm ảnh cũ này, tôi bất giác nhớ lại những ngày du học ở Bắc Kinh.","不由得: bất giác. 想起: nhớ lại."]],
+o:[["v","Giá nhà cao quá, nhiều người trẻ mua không nổi, đành phải thuê nhà.","房价太高，很多年轻人买不起，只好租房子住。","买不起: không đủ tiền mua. 只好: đành phải."],["z","只有不断提高自己的能力，才能适应社会发展的需要。","Chỉ có không ngừng nâng cao năng lực bản thân mới đáp ứng được nhu cầu phát triển của xã hội.","适应…的需要: đáp ứng nhu cầu (dịch thoát ý, không dịch là “thích ứng”)."]]},
+21:{b:[["v","Chỉ cần mọi người cùng cố gắng thì không có khó khăn nào mà không vượt qua được.","只要大家一起努力，就没有克服不了的困难。","没有 + V不了的 + danh từ: phủ định hai lần."],["z","他汉语说得很流利，可是一上台就紧张得说不出话来。","Anh ấy nói tiếng Trung rất lưu loát, nhưng hễ lên sân khấu là căng thẳng đến mức không nói nên lời.","说得流利 là trạng thái; 说不出来 là khả năng. 一…就…: hễ… là…."]],
+o:[["v","Chỉ cần mỗi người dùng ít túi ni lông đi một chút, môi trường sẽ tốt hơn.","只要每个人少用一点儿塑料袋，环境就会好起来。","少 + V + 一点儿. 好起来: tốt dần lên."],["z","手机虽小，可是很多人已经离不开它了。","Điện thoại tuy nhỏ, nhưng nhiều người đã không thể rời nó được nữa.","离不开: không rời được. 虽 là dạng ngắn của 虽然."]]},
+20:{b:[["v","Chữ Hán trên tấm biển viết tháu quá, đến người Trung Quốc cũng chưa chắc nhận ra được.","牌子上的汉字写得太草了，连中国人也不一定认得出来。","写得太草 (trạng thái) đi với 认得出来 (khả năng)."],["z","票已经卖完了，今天晚上的演出我们看不成了。","Vé bán hết rồi, buổi diễn tối nay chúng ta không xem được nữa.","看不成: không thực hiện được việc xem. Tân ngữ đưa lên đầu."]],
+o:[["v","Tôi không chịu nổi thời tiết nóng như thế này.","这么热的天气，我受不了。","受不了: không chịu nổi. Đưa tân ngữ lên đầu câu cho tự nhiên."],["z","一个人的力量解决不了环境污染问题。","Sức của một người không giải quyết được vấn đề ô nhiễm môi trường.","解决不了: không giải quyết nổi."]]},
+19:{b:[["v","May mà hộ chiếu không bị kẻ trộm lấy đi, nếu không thì tôi không về nước được.","幸亏护照没被小偷偷走，要不我就回不了国了。","没 đứng trước 被. 要不: nếu không thì. 回不了国: tân ngữ chen sau 了."],["z","我刚买的新车就让人撞坏了，真是又气又心疼。","Xe tôi vừa mua đã bị người ta đâm hỏng, thật là vừa tức vừa xót.","让 = 被. 又…又…: vừa… vừa…."]],
+o:[["v","Nhiều ngôi nhà cổ đã bị dỡ đi để xây trung tâm thương mại.","很多老房子被拆掉了，用来盖商场。","被 có thể lược tác nhân. 拆掉: dỡ bỏ."],["z","他的建议最后被大家接受了。","Đề nghị của anh ấy cuối cùng đã được mọi người chấp nhận.","Nghĩa tích cực nên dịch 被 là “được”."]]},
+18:{b:[["v","Bạn đã điền xong tờ khai hải quan và giao cho nhân viên chưa?","你把海关申报单填好交给工作人员了吗？","Một 把 dùng cho hai động tác liên tiếp: 填好, 交给."],["z","麻烦你帮我把这个箱子搬到楼上去，我一个人搬不动。","Phiền bạn giúp tôi khiêng cái va li này lên lầu, một mình tôi khiêng không nổi.","麻烦你: phiền bạn. 搬不动: không khiêng nổi."]],
+o:[["v","Chúng ta không thể đem toàn bộ thời gian dùng vào việc lướt mạng.","我们不能把时间都花在上网上。","花在…上: tiêu vào việc gì. Chữ 上 thứ hai thuộc 上网."],["z","政府决定把这个旧工厂改成公园。","Chính quyền quyết định cải tạo nhà máy cũ này thành công viên.","把 A 改成 B."]]},
+17:{b:[["v","Trước Tết, nhà nào cũng quét dọn sạch sẽ, dán câu đối lên cửa, chờ đón người thân về.","春节前，家家都把屋子打扫干净，把对联儿贴在门上，等着亲人回来。","Hai câu 把 nối tiếp; 等着 chỉ trạng thái chờ."],["z","他笑着把礼物递给我，说是特地从中国带来的。","Anh ấy cười và đưa quà cho tôi, nói là đặc biệt mang từ Trung Quốc về.","笑着 chỉ cách thức. 特地: đặc biệt, cố ý."]],
+o:[["v","Chúng ta nên truyền lại văn hóa truyền thống cho thế hệ sau.","我们应该把传统文化传给下一代。","传给: truyền cho."],["z","很多人把工作看得比健康还重要。","Nhiều người coi công việc còn quan trọng hơn sức khỏe.","把 A 看得 + so sánh: coi A là…."]]},
+16:{b:[["v","Trên phố người đến kẻ đi, người đi mua sắm Tết càng lúc càng đông.","街上人来人往，买年货的人越来越多。","人来人往: người qua kẻ lại. 年货: hàng Tết."],["z","胡同口走过来一位白发老人，手里提着一个鸟笼子。","Ở đầu ngõ có một cụ già tóc bạc đi tới, tay xách một cái lồng chim.","走过来 + người: câu tồn hiện. 提着: đang xách."]],
+o:[["v","Mức sống càng cao, người ta càng coi trọng sức khỏe.","生活水平越高，人们越重视健康。","越…越… với hai chủ ngữ. 重视: coi trọng."],["z","近几年，我的家乡出现了很大的变化。","Mấy năm gần đây, quê tôi đã có thay đổi rất lớn.","出现 + danh từ đặt sau: câu tồn hiện."]]},
+15:{b:[["v","Đèn trong văn phòng vẫn sáng, chắc là anh ấy còn đang làm thêm giờ.","办公室的灯还亮着，他可能还在加班呢。","亮着: trạng thái. 在…呢: hành động đang diễn ra."],["z","大厅里坐着不少代表，有的低声交谈着，有的认真地看着材料。","Trong đại sảnh có không ít đại biểu đang ngồi, người thì trò chuyện khe khẽ, người thì chăm chú xem tài liệu.","坐着 + người: câu tồn hiện. 有的…有的…."]],
+o:[["v","Đừng cúi đầu nhìn điện thoại khi đang đi bộ, rất nguy hiểm.","别低着头边走边看手机，很危险。","低着头: tư thế. 边…边…: vừa… vừa…."],["z","妈妈一直盼着我早点儿毕业。","Mẹ vẫn luôn mong tôi sớm tốt nghiệp.","盼着: đang mong ngóng."]]}};
+// Đoạn đọc tự soạn theo tên bài khóa (二): [câu Trung, bản dịch, ghi chú]
+const P={
+25:["宴会上的规矩",[["昨天王老师请我们参加一个宴会。","Hôm qua thầy Vương mời chúng tôi dự một bữa tiệc.","请 + người + 参加: mời ai dự."],["进了房间，我正要坐下，朋友小声告诉我，那是主人的座位。","Vào phòng, tôi vừa định ngồi xuống thì bạn nói nhỏ rằng đó là chỗ của chủ nhà.","正要…: đang định…."],["吃饭的时候，客人还没动筷子，别人是不能先吃的。","Lúc ăn, khách chưa động đũa thì người khác không được ăn trước.","是…的 nhấn mạnh quy định."],["敬酒时连杯子拿得高一点儿、低一点儿都有讲究。","Khi mời rượu, ngay cả việc cầm ly cao hơn hay thấp hơn một chút cũng có quy tắc.","连…都…; 讲究: điều phải chú ý."]]],
+24:["我们把松竹梅叫作“岁寒三友”",[["我的中国朋友送给我一幅画儿，上面画着松树、竹子和梅花。","Người bạn Trung Quốc tặng tôi một bức tranh, trên đó vẽ cây tùng, cây trúc và hoa mai.","上面画着: câu tồn hiện."],["他告诉我，中国人把这三种植物叫作“岁寒三友”。","Anh ấy cho tôi biết người Trung Quốc gọi ba loài cây này là “tuế hàn tam hữu” (ba người bạn trong giá rét).","把 A 叫作 B."],["冬天天气很冷，很多花草都死了，松和竹还是绿的，梅花也开了。","Mùa đông trời rất lạnh, nhiều hoa cỏ đã chết, tùng và trúc vẫn xanh, hoa mai cũng nở.","Các vế nối thẳng, không dùng từ nối."],["所以人们常用它们来比喻坚强的品格。","Vì vậy người ta thường dùng chúng để ví với phẩm cách kiên cường.","用…来…: dùng… để…."]]],
+23:["你是哪儿冷去哪儿啊",[["快放寒假了，同学们都在商量去哪儿旅行。","Sắp nghỉ đông rồi, các bạn đều đang bàn xem đi đâu du lịch.","快…了: sắp… rồi."],["有人怕冷，打算去海南，一边晒太阳一边游泳。","Có người sợ lạnh, định đi Hải Nam, vừa tắm nắng vừa bơi.","一边…一边…."],["我跟他们不一样，我想去哈尔滨看冰灯。","Tôi không giống họ, tôi muốn đến Cáp Nhĩ Tân xem đèn băng.","跟…不一样: khác với."],["朋友笑着说：“你是哪儿冷去哪儿啊！”","Bạn tôi cười nói: “Cậu đúng là chỗ nào lạnh thì đi chỗ đó!”","哪儿…哪儿…."]]],
+22:["我们还想学下去",[["时间过得真快，一年的学习生活就要结束了。","Thời gian trôi nhanh thật, một năm học tập sắp kết thúc rồi.","就要…了: sắp."],["刚来的时候，我们连一句完整的话也说不出来。","Lúc mới đến, chúng tôi đến một câu hoàn chỉnh cũng không nói ra được.","连…也…; 说不出来."],["现在不但能跟中国人聊天儿，而且能看懂简单的文章了。","Bây giờ không những trò chuyện được với người Trung Quốc mà còn đọc hiểu được bài đơn giản.","不但…而且…."],["很多同学决定延长时间，继续学下去。","Nhiều bạn quyết định kéo dài thời gian, tiếp tục học.","学下去: học tiếp."]]],
+21:["我担心自己演不好",[["学校要举行晚会，老师让我表演一个节目。","Trường sắp tổ chức dạ hội, cô giáo bảo tôi biểu diễn một tiết mục.","让 + người + làm gì: bảo, để."],["我从来没上过台，担心自己演不好。","Tôi chưa từng lên sân khấu, lo mình diễn không tốt.","从来没…过: chưa từng."],["老师鼓励我说：“只要多练习，就一定演得好。”","Cô động viên tôi: “Chỉ cần luyện tập nhiều thì nhất định diễn tốt.”","只要…就…."],["世上无难事，只怕有心人，我决定试一试。","Trên đời không có việc gì khó, chỉ sợ người có chí, tôi quyết định thử xem.","试一试: thử một chút."]]],
+20:["她有事，去不了",[["我买了两张京剧票，想请玛丽一起去看。","Tôi mua hai vé Kinh kịch, muốn mời Mary đi xem cùng.","张 là lượng từ của vé."],["可是她今天晚上有事，去不了。","Nhưng tối nay cô ấy có việc, không đi được.","去不了 (qù bu liǎo)."],["她说京剧的唱词她听不懂，不过很喜欢演员的服装。","Cô ấy nói lời hát Kinh kịch cô nghe không hiểu, nhưng rất thích trang phục của diễn viên.","Tân ngữ 唱词 được đưa lên trước."],["我只好找别的朋友跟我一起去。","Tôi đành tìm người bạn khác đi cùng.","只好: đành."]]],
+19:["钱包儿让小偷儿偷走了",[["星期天我坐公共汽车去商店买东西。","Chủ nhật tôi đi xe buýt đến cửa hàng mua đồ.","Chuỗi động từ theo thứ tự hành động."],["车上人很多，挤得很。","Trên xe rất đông, chật vô cùng.","Adj + 得很: rất."],["下车以后我才发现，钱包儿让小偷儿偷走了。","Xuống xe rồi tôi mới phát hiện ví đã bị kẻ trộm lấy mất.","让 = 被; 才: mới."],["还好，护照没放在里边。","May là hộ chiếu không để trong đó.","还好: may mà."]]],
+18:["你把灯打开",[["晚上回到房间，里边黑得什么也看不见。","Buổi tối về phòng, bên trong tối đến mức không thấy gì cả.","黑得 + trạng thái; 什么也: không gì."],["我对同屋说：“你把灯打开吧。”","Tôi nói với bạn cùng phòng: “Cậu bật đèn lên đi.”","打开: bật, mở."],["他说灯坏了，已经给服务员打过电话了。","Cậu ấy nói đèn hỏng rồi, đã gọi điện cho nhân viên phục vụ.","给…打电话: gọi cho."],["不一会儿，服务员就来把灯修好了。","Không lâu sau, nhân viên đến sửa xong đèn.","修好: sửa xong."]]],
+17:["把对联儿贴在大门两边",[["快过年了，爷爷买来了红纸，自己写对联儿。","Sắp Tết rồi, ông mua giấy đỏ về, tự viết câu đối.","买来: mua về."],["爸爸把对联儿贴在大门两边。","Bố dán câu đối ở hai bên cổng.","贴在 + vị trí."],["我把一个“福”字倒着贴在门上。","Tôi dán ngược một chữ “Phúc” lên cửa.","倒着 (dàozhe): lộn ngược."],["奶奶看了高兴地说：“福到了，福到了！”","Bà nhìn thấy, vui vẻ nói: “Phúc đến rồi, phúc đến rồi!”","高兴地: trạng ngữ."]]],
+16:["年轻人打扮得越来越漂亮了",[["这几年，人们的生活水平越来越高了。","Mấy năm nay, mức sống của người dân ngày càng cao.","越来越…了."],["以前大街上的衣服颜色很少，样子也差不多。","Trước kia quần áo trên phố ít màu sắc, kiểu dáng cũng na ná nhau.","差不多: gần giống nhau."],["现在年轻人打扮得越来越漂亮了。","Bây giờ người trẻ ăn diện ngày càng đẹp.","打扮得 + bổ ngữ trạng thái."],["连很多老人也喜欢穿颜色鲜艳的衣服。","Ngay cả nhiều người già cũng thích mặc quần áo màu sắc tươi tắn.","连…也…."]]],
+15:["墙上贴着红双喜字",[["今天是小王结婚的日子，我们去他家祝贺。","Hôm nay là ngày cưới của Tiểu Vương, chúng tôi đến nhà chúc mừng.","结婚的日子: ngày cưới."],["他家的门开着，墙上贴着红双喜字。","Cửa nhà anh ấy đang mở, trên tường dán chữ song hỷ đỏ.","开着, 贴着: trạng thái."],["桌子上摆着很多糖和水果。","Trên bàn bày rất nhiều kẹo và hoa quả.","Câu tồn hiện."],["新娘穿着一件红旗袍，笑着给客人倒茶。","Cô dâu mặc sườn xám đỏ, tươi cười rót trà mời khách.","笑着 + V: cách thức."]]]};
+// Từ điển tra nhanh: từ|pinyin|nghĩa
+const DICT=`宴会|yànhuì|bữa tiệc
+规矩|guīju|quy tắc, phép tắc
+讲究|jiǎngjiu|chú trọng; điều phải để ý
+敬酒|jìngjiǔ|mời rượu
+主人|zhǔrén|chủ nhà
+客人|kèrén|khách
+座位|zuòwèi|chỗ ngồi
+筷子|kuàizi|đũa
+杯子|bēizi|ly, cốc
+数字|shùzì|con số
+发财|fācái|phát tài
+号码|hàomǎ|số (điện thoại)
+顺利|shùnlì|thuận lợi
+受欢迎|shòu huānyíng|được ưa chuộng
+难怪|nánguài|thảo nào
+固然|gùrán|tuy (là đúng)
+成功|chénggōng|thành công
+努力|nǔlì|cố gắng
+健康|jiànkāng|sức khỏe, khỏe mạnh
+楼层|lóucéng|số tầng
+动|dòng|động, đụng đến
+迷路|mílù|lạc đường
+看样子|kàn yàngzi|xem ra
+照顾|zhàogù|chăm sóc
+阿姨|āyí|cô, dì
+松树|sōngshù|cây tùng
+竹子|zhúzi|cây trúc
+梅花|méihuā|hoa mai
+岁寒三友|suìhán sānyǒu|ba người bạn trong giá rét
+植物|zhíwù|thực vật
+比喻|bǐyù|ví, so sánh
+坚强|jiānqiáng|kiên cường
+品格|pǐngé|phẩm cách
+性格|xìnggé|tính cách
+表现|biǎoxiàn|thể hiện
+志愿者|zhìyuànzhě|tình nguyện viên
+挨家挨户|āijiā-āihù|từng nhà
+捡|jiǎn|nhặt
+热心|rèxīn|nhiệt tình, tốt bụng
+温暖|wēnnuǎn|ấm áp
+亲人|qīnrén|người thân
+画儿|huàr|bức tranh
+寒假|hánjià|kỳ nghỉ đông
+商量|shāngliang|bàn bạc
+旅行|lǚxíng|du lịch
+打算|dǎsuàn|dự định
+晒太阳|shài tàiyáng|tắm nắng
+哈尔滨|Hā'ěrbīn|Cáp Nhĩ Tân
+冰灯|bīngdēng|đèn băng
+天堂|tiāntáng|thiên đường
+苏杭|Sū Háng|Tô Châu và Hàng Châu
+游览|yóulǎn|tham quan
+订|dìng|đặt (vé, phòng)
+放松|fàngsōng|thư giãn
+增长|zēngzhǎng|tăng thêm
+当地|dāngdì|địa phương
+小吃|xiǎochī|món ăn vặt
+结束|jiéshù|kết thúc
+完整|wánzhěng|hoàn chỉnh
+简单|jiǎndān|đơn giản
+文章|wénzhāng|bài văn
+决定|juédìng|quyết định
+延长|yáncháng|kéo dài
+继续|jìxù|tiếp tục
+租不起|zū bu qǐ|không thuê nổi
+交流|jiāoliú|giao lưu
+合作|hézuò|hợp tác
+坚持|jiānchí|kiên trì
+不由得|bùyóude|bất giác
+适应|shìyìng|thích ứng, đáp ứng
+能力|nénglì|năng lực
+晚会|wǎnhuì|dạ hội
+举行|jǔxíng|tổ chức
+表演|biǎoyǎn|biểu diễn
+节目|jiémù|tiết mục
+担心|dānxīn|lo lắng
+鼓励|gǔlì|động viên
+紧张|jǐnzhāng|căng thẳng
+工资|gōngzī|tiền lương
+熬夜|áoyè|thức khuya
+精神|jīngshen|tinh thần
+赶得上|gǎn de shàng|đuổi kịp
+恐怕|kǒngpà|e rằng
+京剧|jīngjù|Kinh kịch
+唱词|chàngcí|lời hát
+演员|yǎnyuán|diễn viên
+服装|fúzhuāng|trang phục
+字幕|zìmù|phụ đề
+幸亏|xìngkuī|may mà
+污染|wūrǎn|ô nhiễm
+解决|jiějué|giải quyết
+公共汽车|gōnggòng qìchē|xe buýt
+挤|jǐ|chen chúc, chật
+发现|fāxiàn|phát hiện
+小偷儿|xiǎotōur|kẻ trộm
+护照|hùzhào|hộ chiếu
+骨头|gǔtou|xương
+台风|táifēng|bão
+广告|guǎnggào|quảng cáo
+骗|piàn|lừa
+接受|jiēshòu|chấp nhận
+建议|jiànyì|đề nghị
+心疼|xīnténg|xót, tiếc
+只好|zhǐhǎo|đành phải
+同屋|tóngwū|bạn cùng phòng
+服务员|fúwùyuán|nhân viên phục vụ
+行李|xíngli|hành lý
+托运|tuōyùn|ký gửi
+登机牌|dēngjīpái|thẻ lên máy bay
+麻烦|máfan|phiền
+政府|zhèngfǔ|chính quyền
+爷爷|yéye|ông nội
+奶奶|nǎinai|bà nội
+对联儿|duìliánr|câu đối
+打扫|dǎsǎo|quét dọn
+迎接|yíngjiē|đón
+科技|kējì|khoa học công nghệ
+地球村|dìqiúcūn|làng toàn cầu
+特地|tèdì|cố ý, đặc biệt
+递|dì|đưa
+倒着|dàozhe|lộn ngược
+打扮|dǎban|ăn diện
+水平|shuǐpíng|mức, trình độ
+鲜艳|xiānyàn|tươi tắn
+样子|yàngzi|kiểu dáng
+四合院儿|sìhéyuànr|tứ hợp viện
+邻居|línjū|hàng xóm
+胡同|hútòng|ngõ
+鸟笼子|niǎolóngzi|lồng chim
+家乡|jiāxiāng|quê hương
+祝贺|zhùhè|chúc mừng
+摆|bǎi|bày
+糖|táng|kẹo
+新娘|xīnniáng|cô dâu
+旗袍|qípáo|sườn xám
+倒茶|dào chá|rót trà
+鲜花|xiānhuā|hoa tươi
+太极拳|tàijíquán|Thái cực quyền
+锻炼|duànliàn|rèn luyện
+代表|dàibiǎo|đại biểu
+交谈|jiāotán|trò chuyện
+材料|cáiliào|tài liệu
+盼|pàn|mong ngóng
+安静|ānjìng|yên lặng`;
+const $=s=>document.querySelector(s);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const ALL={};
+L.forEach(l=>["b","o"].forEach(k=>l[k].forEach((q,i)=>{const id=l.n+k+i;ALL[id]={id,l,book:k==="b",dir:q[0],src:q[1],ans:q[2],para:!!q[3],why:E[l.n][(k==="b"?0:6)+i],adv:false}})));
+L.forEach(l=>["b","o"].forEach(k=>A[l.n][k].forEach((q,i)=>{const id=l.n+"a"+k+i;ALL[id]={id,l,book:k==="b",dir:q[0],src:q[1],ans:q[2],why:q[3],para:false,adv:true}})));
+L.forEach(l=>P[l.n][1].forEach((q,i)=>{const id=l.n+"p"+i;ALL[id]={id,l,sub:true,book:true,dir:"z",src:q[0],ans:q[1],why:q[2],para:false,adv:false}}));
+let S={mode:"mix",lesson:25,from:15,to:25,mix:[],text:{},mark:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem("hy4")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("hy4",JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function newMix(adv=false){
+  const pool=Object.values(ALL).filter(q=>q.l.n>=S.from&&q.l.n<=S.to&&q.adv===adv&&!q.sub);
+  const pick=(book,n)=>shuffle(pool.filter(q=>q.book===book)).slice(0,n);
+  const set=[...pick(true,6),...pick(false,4)];
+  set.sort((a,b)=>a.para-b.para);
+  S.mix=set.map(q=>q.id);
+  S.mix.forEach(id=>{delete S.text[id]});
+  save();
+}
+function score(ids){
+  const ok=ids.filter(i=>S.mark[i]==="ok").length,no=ids.filter(i=>S.mark[i]==="no").length;
+  $("#score").textContent=ids.length?`${ids.length} câu · đúng ${ok} · cần ôn ${no} · chưa chấm ${ids.length-ok-no}`:"";
+}
+let shown=[];
+const D={};DICT.split("\n").forEach(r=>{const [w,py,vi]=r.split("|");D[w]={py,vi}});
+const gloss=w=>`${w} (${D[w].py}): ${D[w].vi}`;
+function split(t){
+  const out=[];let i=0,plain="";
+  while(i<t.length){
+    let w="";for(let n=6;n>0;n--){const x=t.slice(i,i+n);if(D[x]){w=x;break}}
+    if(w){if(plain)out.push([plain]);plain="";out.push([w,1]);i+=w.length}else plain+=t[i++];
+  }
+  if(plain)out.push([plain]);return out;
+}
+const find=t=>[...new Set(split(t).filter(x=>x[1]).map(x=>x[0]))];
+function chinese(node,text,gl){
+  split(text).forEach(([w,hit])=>{
+    if(!hit){node.append(w);return}
+    const b=el("button","word",w);b.type="button";
+    b.onclick=()=>{gl.hidden=false;gl.textContent=gloss(w)};
+    node.append(b);
+  });
+}
+function card(q,n){
+  const c=el("section","q");
+  const head=el("div","row");
+  head.append(el("span","num",n),el("span","muted",q.sub?`Trung → Việt · bài khóa phụ ${q.l.n}`:`${q.dir==="v"?"Việt → Trung":"Trung → Việt"} · ${q.para?"dịch đoạn":"dịch câu"} · ${q.book?"Theo bài "+q.l.n:"Ngoài sách"}${q.adv?" · NÂNG CAO":""}`));
+  const gl=el("div","gloss");gl.hidden=true;gl.setAttribute("aria-live","polite");
+  const src=el("p","src"+(q.dir==="z"?" zh":""));
+  if(q.dir==="z"){src.lang="zh-CN";chinese(src,q.src,gl)}else src.textContent=q.src;
+  const ta=el("textarea");ta.id="t"+q.id;ta.value=S.text[q.id]||"";ta.placeholder="Bản dịch của bạn";ta.setAttribute("aria-label","Bản dịch câu "+n);
+  ta.oninput=()=>{S.text[q.id]=ta.value;save()};
+  const ans=el("div","ans");ans.hidden=true;
+  ans.append(el("b",null,"Đáp án tham khảo"),el("p",q.dir==="v"?"zh":null,q.ans),el("b",null,"Giải thích"),el("p",null,q.why),el("p","muted",`Ngữ pháp bài ${q.l.n}: ${q.l.g.join(" · ")}`));
+  const marks=el("div","row");
+  [["ok","Tôi làm đúng"],["no","Cần ôn lại"]].forEach(([v,t])=>{
+    const b=el("button","mark"+(S.mark[q.id]===v?" "+v:""),t);
+    b.onclick=()=>{S.mark[q.id]=v;save();[...marks.children].forEach(x=>x.className="mark");b.className="mark "+v;score(shown)};
+    marks.append(b);
+  });
+  ans.append(marks);
+  const act=el("div","row");
+  const see=el("button",null,"Xem đáp án");
+  see.onclick=()=>{ans.hidden=!ans.hidden;see.textContent=ans.hidden?"Xem đáp án":"Ẩn đáp án"};
+  act.append(see);
+  if(q.dir==="v"){
+    const words=find(q.ans);
+    if(words.length){
+      const hint=el("button",null,"Gợi ý từ");
+      hint.onclick=()=>{gl.hidden=!gl.hidden;gl.textContent=words.map(gloss).join("  ·  ")};
+      act.append(hint);
+    }
+  }
+  if(S.mode!=="rev"&&!q.sub){
+    const other=el("button",null,"Đổi câu khác"),up=el("button",null,"Nâng cao");
+    const note=el("span","muted");note.setAttribute("aria-live","polite");
+    const swap=adv=>{
+      const free=Object.values(ALL).filter(x=>!x.sub&&x.adv===adv&&x.book===q.book&&!shown.includes(x.id)&&(S.mode==="les"?x.l===q.l:x.l.n>=S.from&&x.l.n<=S.to));
+      const same=free.filter(x=>x.l===q.l);
+      const from=adv&&same.length?same:free;
+      if(!from.length&&S.mode==="les")from.push(...Object.values(ALL).filter(x=>!x.sub&&x.l===q.l&&x.book===q.book&&!shown.includes(x.id)));
+      const next=shuffle(from)[0];
+      if(!next){note.textContent="Hết câu mới trong phạm vi này.";return}
+      shown[shown.indexOf(q.id)]=next.id;save();
+      c.replaceWith(card(next,n));score(shown);
+    };
+    other.onclick=()=>swap(q.adv);up.onclick=()=>swap(true);
+    act.append(other);if(!q.adv)act.append(up);act.append(note);
+  }
+  c.append(head,src,gl,ta,act,ans);
+  return c;
+}
+function lessonSelect(val,label,on){
+  const s=el("select");s.setAttribute("aria-label",label);
+  L.forEach(l=>{const o=el("option",null,`${label} ${l.n}`);o.value=l.n;s.append(o)});
+  s.value=val;s.onchange=()=>on(+s.value);return s;
+}
+function render(){
+  document.querySelectorAll("#tabs button").forEach(b=>b.className=b.dataset.m===S.mode?"on":"");
+  const ctl=$("#ctl"),list=$("#list");ctl.textContent="";list.textContent="";
+  const row=el("div","row");row.style.marginTop="12px";ctl.append(row);
+  if(S.mode==="mix"){
+    row.append(lessonSelect(S.from,"Từ bài",v=>{S.from=v;if(S.to<v)S.to=v;newMix();render()}),
+      lessonSelect(S.to,"Đến bài",v=>{S.to=v;if(S.from>v)S.from=v;newMix();render()}));
+    const b=el("button","main","Tạo đề mới");b.onclick=()=>{newMix();render()};
+    const h=el("button",null,"Tạo đề nâng cao");h.onclick=()=>{newMix(true);render()};row.append(b,h);
+    if(!S.mix.length||S.mix.some(i=>!ALL[i]))newMix();
+    shown=S.mix;
+  }else if(S.mode==="les"){
+    row.append(lessonSelect(S.lesson,"Bài",v=>{S.lesson=v;save();render()}));
+    const l=L.find(x=>x.n===S.lesson);
+    ctl.append(el("h2",null,`Bài ${l.n}: ${l.vi}`),el("div","zh",l.t));
+    const u=el("ul");l.g.forEach(g=>u.append(el("li",null,g)));ctl.append(u);
+    shown=Object.keys(ALL).filter(i=>ALL[i].l===l&&!ALL[i].adv&&!ALL[i].sub);
+  }else if(S.mode==="sub"){
+    row.append(lessonSelect(S.lesson,"Bài",v=>{S.lesson=v;save();render()}));
+    const title=el("div","zh"),gl=el("div","gloss");gl.hidden=true;
+    chinese(title,P[S.lesson][0],gl);
+    ctl.append(el("h2",null,`Bài khóa phụ ${S.lesson}`),title,gl,el("p","muted","Đoạn đọc tự soạn theo tên bài khóa, không phải nguyên văn trong sách. Dịch từng câu sang tiếng Việt. Chạm vào từ gạch chân để tra nghĩa."));
+    shown=Object.keys(ALL).filter(i=>ALL[i].sub&&ALL[i].l.n===S.lesson);
+  }else{
+    shown=Object.keys(ALL).filter(i=>S.mark[i]==="no").sort((a,b)=>ALL[b].l.n-ALL[a].l.n);
+    if(!shown.length)list.append(el("p",null,"Chưa có câu nào. Khi bạn bấm “Cần ôn lại” ở một câu, câu đó sẽ hiện ở đây."));
+  }
+  shown.forEach((id,i)=>list.append(card(ALL[id],i+1)));
+  score(shown);
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();render()});
+render();
+</script>
+
+</body></html>
