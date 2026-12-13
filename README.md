@@ -1,3 +1,3 @@
-# Luyện Dịch Hán Ngữ 4
+# Ôn Từ Vựng Hán Ngữ
 
-Trang luyện dịch Trung - Việt trung cấp theo Giáo trình Hán ngữ 4 (bài 15-25). Trang tĩnh, deploy trực tiếp lên Vercel.
+Trang ôn từ vựng tiếng Trung (danh sách từ trong `vocab.json`, 1.351 mục). Trang tĩnh, deploy trực tiếp lên Vercel.
